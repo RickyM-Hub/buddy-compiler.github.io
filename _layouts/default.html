@@ -20,7 +20,6 @@
       let language = navigator.language;
       try {
         language = localStorage.getItem('buddy-lang') || language;
-        if (['en', 'zh'].includes(preferred)) localStorage.setItem('buddy-lang', preferred);
       } catch { /* Storage is optional. */ }
       document.documentElement.lang = (preferred || language).startsWith('zh') ? 'zh-CN' : 'en';
     </script>

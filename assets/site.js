@@ -5,8 +5,32 @@
   const label = (en, zh) => (language() === 'en' ? en : zh);
   const ruyi = 'https://www.ruyiai.org';
 
+  // The homepage fragment selects the active section of the project guide.
+  $('.skip').addEventListener('click', (event) => {
+    event.preventDefault();
+    const content = $('.prose :target') || $('#main');
+    if (!content.hasAttribute('tabindex')) content.tabIndex = -1;
+    content.focus({ preventScroll: true });
+    content.scrollIntoView();
+  });
+
+  function carryLanguage(event) {
+    const link = event.target.closest('a[href]');
+    if (event.defaultPrevented || link?.origin !== location.origin) return;
+    const url = new URL(link.href);
+    url.searchParams.set('lang', language());
+    link.href = url.href;
+  }
+
   function updateLanguage() {
     const locale = language();
+    if (new URLSearchParams(location.search).get('lang') === locale) {
+      try {
+        localStorage.setItem('buddy-lang', locale);
+      } catch {
+        document.addEventListener('click', carryLanguage);
+      }
+    }
     $('footer a[href^="https://www.ruyiai.org/"]').href = `${ruyi}/?lang=${locale}`;
     for (const button of all('.prose [data-copy]')) button.textContent = label('Copy', '复制');
     $('#query').placeholder = label('Search by title or keyword', '输入标题或关键词');
@@ -17,11 +41,6 @@
     const url = new URL(location.href);
     url.searchParams.set('lang', language());
     history.replaceState(null, '', url);
-    try {
-      localStorage.setItem('buddy-lang', language());
-    } catch {
-      /* The URL still reflects the selected language. */
-    }
     updateLanguage();
   });
 
@@ -36,6 +55,7 @@
     for (const button of [...dropdowns, menu]) expand(button, false);
   }
 
+  matchMedia('(max-width: 960px)').addEventListener('change', closeMenus);
   document.addEventListener('click', (event) => {
     const button = event.target.closest('#masthead [aria-expanded]');
     if (!button) return closeMenus();
@@ -48,7 +68,7 @@
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      const button = $('#masthead .dropdown [aria-expanded=true], .nav-toggle[aria-expanded=true]');
+      const button = $('.dropdown [aria-expanded=true]') || $('.nav-toggle[aria-expanded=true]');
       if (button) {
         expand(button, false);
         button.focus();
