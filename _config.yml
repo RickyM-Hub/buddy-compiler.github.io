@@ -1,17 +1,12 @@
-# theme: jekyll-theme-architect
-remote_theme: zhanghb97/just-the-docs
 title: Buddy Compiler
 description: Domain Specific Compiler Infrastructure
 markdown: kramdown
 url: "https://buddy.ruyiai.org"
 baseurl: ""
-sidebar: true
-color_scheme: buddy
-logo: "./Resources/buddy-compiler-logo.png"
-nav:
-  - title: "Home"
-    url:   /
-  - title: "Benchmarks"
-    url:   /benchmarks/
-  - title: "Insights"
-    url:   /Pages/Insights/
+logo: /Resources/buddy-compiler-logo.png
+repository_url: https://github.com/buddy-compiler
+chat_url: https://join.slack.com/t/buddycompiler/shared_invite/zt-13y6ibj4j-n6MQ8u9yCUPltCCDhLEmXg
+plugins:
+  - jekyll-relative-links
+exclude:
+  - README.md

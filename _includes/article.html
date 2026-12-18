@@ -1,0 +1,91 @@
+{% assign documents = site.pages | where: 'layout', 'default' | sort: 'nav_order' %}
+{% assign runs = documents | where: 'title', 'Benchmark run' | sort: 'url' | reverse %}
+<div class="shell doc-layout">
+  <aside class="sidebar">
+    <details open>
+      <summary>{% include label.html en="Documentation menu" zh="文档目录" %}</summary>
+      <nav>
+        <strong>{% include label.html en="Get started" zh="开始使用" %}</strong>
+        <a href="{{ '/getting-started.html' | relative_url }}">{% include label.html en="Getting started" zh="快速开始" %}</a>
+        <a href="{{ '/getting-started.html#matmul' | relative_url }}">{% include label.html en="MLIR matrix multiplication" zh="MLIR 矩阵乘法" %}</a>
+        <strong>{% include label.html en="About the project" zh="了解项目" %}</strong>
+        {% for section in site.data.sections %}
+          <a href="{{ '/' | relative_url }}#{{ section.id }}">{% include label.html en=section.title zh=section.zh %}</a>
+        {% endfor %}
+        <strong>{% include label.html en="Technical docs" zh="技术文档" %}</strong>
+        <a href="{{ '/benchmarks/' | relative_url }}">{% include label.html en="Benchmark runs" zh="性能测试记录" %}</a>
+        {% for doc in documents %}
+          {% if doc.path contains 'Pages/' and doc.parent == nil %}
+            {% assign label = site.data.labels[doc.title] | default: doc.title %}
+            <a href="{{ doc.url | relative_url }}{% if doc.has_children %}.html{% endif %}">{% include label.html en=doc.title zh=label %}</a>
+            {% if doc.has_children %}
+              {% assign children = documents | where: 'parent', doc.title %}
+              {% for child in children %}
+                {% assign label = site.data.labels[child.title] | default: child.title %}
+                <a class="child" href="{{ child.url | relative_url }}">{% include label.html en=child.title zh=label %}</a>
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </details>
+  </aside>
+  <article>
+    <div class="breadcrumbs">
+      <a href="{{ '/' | relative_url }}">{{ site.title }}</a> /
+      {% if page.url == '/' %}
+        {% include label.html en="About the project" zh="了解项目" %}
+      {% elsif page.parent %}
+        {% assign parent = documents | where: 'title', page.parent | first %}
+        <a href="{{ parent.url | relative_url }}.html">{{ parent.title | escape }}</a>
+      {% elsif page.title == 'Benchmark run' %}
+        <a href="{{ '/benchmarks/' | relative_url }}">{% include label.html en="Benchmarks" zh="性能测试" %}</a>
+      {% else %}
+        {% include label.html en="Docs" zh="文档" %}
+      {% endif %}
+    </div>
+    <p class="language-note zh" lang="zh-CN">以下为英文原文。</p>
+    <div class="prose" lang="en">
+      {% comment %}Resolve stale links in the rendered page, keeping the source documents intact.{% endcomment %}
+      {% if page.url == '/' and runs.size > 0 %}
+        {% assign latest = runs.first.url | relative_url %}
+        {{ content | replace: '/benchmarks/latest/', latest }}
+      {% elsif page.title == 'Contributor Guide' %}
+        {% assign setup = '/getting-started.html' | relative_url %}
+        {{ content | replace: '#getting-started-with-git-workflow', setup }}
+      {% else %}
+        {{ content }}
+      {% endif %}
+      {% if page.url == '/benchmarks/' %}
+        <h2 id="history">Earlier runs</h2>
+        <ul>
+          {% for run in runs %}
+            {% unless content contains run.url %}
+              <li><a href="{{ run.url | relative_url }}">{{ run.url | remove_first: '/benchmarks/' }}</a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if page.has_children %}
+        {% assign children = documents | where: 'parent', page.title %}
+        <ul>
+          {% for child in children %}
+            <li><a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {% if page.url == '/getting-started.html' or page.title == 'Documentation' %}
+      <section class="next">
+        <h2>{% include label.html en="Next steps" zh="下一步" %}</h2>
+        <div>
+          <a href="{{ '/Pages/Documentation/FrameworkOverview.html' | relative_url }}">{% include label.html en="Framework Overview" zh="框架概览" %}</a>
+          <a href="{{ '/getting-started.html#matmul' | relative_url }}">{% include label.html en="MLIR matrix multiplication" zh="MLIR 矩阵乘法" %}</a>
+        </div>
+      </section>
+    {% endif %}
+  </article>
+  <aside class="toc" hidden>
+    <nav><strong>{% include label.html en="On this page" zh="本文目录" %}</strong></nav>
+  </aside>
+</div>

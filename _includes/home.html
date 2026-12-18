@@ -1,0 +1,83 @@
+<div class="landing">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">{% include label.html en="RuyiAI open source ecosystem" zh="RuyiAI 开源生态" %}</div>
+        <h1>{{ site.title }}</h1>
+        <p class="subtitle">
+          <span class="zh" lang="zh-CN"><span>基于 MLIR 的领域专用</span><span>编译器基础设施</span></span>
+          <span class="en" lang="en">Domain-specific compiler infrastructure built on MLIR</span>
+        </p>
+        <p class="intro">{% include label.html en="Build language frontends, generate code and evaluate performance on RISC-V." zh="从前端语言设计到代码生成与性能评估，探索面向 RISC-V 的软硬件协同优化。" %}</p>
+        <div class="hero-actions">
+          <a class="primary" href="{{ '/getting-started.html' | relative_url }}">
+            {% include label.html en="Get started" zh="快速开始" %}{% include icon.html name="arrow-right" %}
+          </a>
+          <a class="secondary" href="{{ '/Pages/Documentation/FrameworkOverview.html' | relative_url }}">
+            {% include icon.html name="book-open" %}{% include label.html en="Framework Overview" zh="框架概览" %}
+          </a>
+        </div>
+        <a class="discussion" href="{{ site.chat_url }}">
+          {% include icon.html name="messages-square" %}{% include label.html en="Join the discussion" zh="参与社区讨论" %}{% include icon.html name="arrow-up-right" %}
+        </a>
+      </div>
+      <figure class="sample">
+        <div class="sample-bar">
+          <span>{% include icon.html name="file-code-2" %}linalg-matmul.mlir</span>
+          <button data-copy>{% include icon.html name="copy" %}{% include label.html en="Copy" zh="复制" %}</button>
+        </div>
+        {% capture example %}{% include matmul.mlir %}{% endcapture %}
+        <pre tabindex="0"><code>{{ example | strip | escape }}</code></pre>
+        <figcaption>
+          {% include label.html en="MLIR source excerpt" zh="MLIR 源码节选" %}
+          <a href="{{ '/getting-started.html#matmul' | relative_url }}">{% include label.html en="View example" zh="查看示例" %}{% include icon.html name="arrow-right" %}</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="shell block">
+    <div class="section-title">
+      <h2>{% include label.html en="Core components" zh="核心组件" %}</h2>
+      <a href="{{ site.repository_url }}">{% include label.html en="Repositories" zh="查看仓库" %} {% include icon.html name="arrow-up-right" %}</a>
+    </div>
+    <div class="card-grid">
+      {% for component in site.data.components %}
+        <a class="card" href="{{ component.url | relative_url }}">
+          <div class="card-top"><span>{% include icon.html name=component.icon %}</span>{% include icon.html name="arrow-right" %}</div>
+          <h3>{{ component.name }}</h3>
+          <p>{% include label.html en=component.description zh=component.zh %}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="block architecture">
+    <div class="shell architecture-grid">
+      <div>
+        <h2>{% include label.html en="Architecture" zh="项目架构" %}</h2>
+        <p>{% include label.html en="See how the compiler and benchmarking frameworks work together, and how Buddy uses MLIR and LLVM." zh="了解编译器框架与基准测试框架的分工，以及 Buddy 如何复用 MLIR 和 LLVM。" %}</p>
+        <a href="{{ '/Pages/Documentation/FrameworkOverview.html' | relative_url }}">{% include label.html en="Read the architecture docs" zh="阅读架构文档" %}</a>
+      </div>
+      <button class="diagram" data-zoom>
+        <img src="{{ '/Resources/overview.png' | relative_url }}" width="7205" height="4931" loading="lazy" alt="Buddy Compiler architecture">
+        {% include icon.html name="maximize-2" %}
+      </button>
+    </div>
+  </section>
+
+  <section class="shell block">
+    <div class="section-title">
+      <h2>{% include label.html en="Developer resources" zh="开发者资源" %}</h2>
+      <a href="{{ '/Pages/Documentation.html' | relative_url }}">{% include label.html en="All documentation" zh="所有文档" %}</a>
+    </div>
+    <div class="resource-grid">
+      {% for section in site.data.sections %}
+        <a href="#{{ section.id }}">{% include label.html en=section.title zh=section.zh %}{% include icon.html name="arrow-right" %}</a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<!-- Index.md remains the source of the long-form project guide and its permalinks. -->
+{% include article.html %}

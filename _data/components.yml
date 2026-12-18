@@ -1,0 +1,15 @@
+- name: buddy-mlir
+  url: /#overview
+  icon: blocks
+  description: Build domain-specific compilers, from frontend dialects to code generation.
+  zh: 基于 MLIR 构建编译器前端，优化中间表示并生成目标代码。
+- name: buddy-benchmark
+  url: /benchmarks/
+  icon: chart-column
+  description: Browse compiler and operator benchmarks by date and commit.
+  zh: 按日期和提交记录，查看编译器与算子库的性能测试结果。
+- name: Buddy-CAAS
+  url: /Pages/Documentation/CAAS.html
+  icon: square-terminal
+  description: Configure MLIR pipelines in the browser and inspect each intermediate result.
+  zh: 在浏览器中配置 MLIR 编译流程，查看各阶段的中间结果。

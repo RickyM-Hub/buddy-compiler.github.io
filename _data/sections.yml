@@ -1,0 +1,18 @@
+- id: buddy-compiler
+  title: Introduction
+  zh: 项目介绍
+- id: motivation
+  title: Motivation
+  zh: 设计动机
+- id: overview
+  title: Overview
+  zh: 项目概述
+- id: publications-and-presentations
+  title: Publications and Presentations
+  zh: 论文与演讲
+- id: next-steps
+  title: Next Steps
+  zh: 下一步
+- id: benchmarks
+  title: Benchmarks
+  zh: 性能测试

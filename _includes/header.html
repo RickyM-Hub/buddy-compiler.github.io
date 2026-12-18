@@ -1,0 +1,45 @@
+<header id="masthead">
+  <div class="shell header-row">
+    <a class="brand" href="{{ '/' | relative_url }}"><img class="logo" alt="{{ site.title }}" src="{{ site.logo | relative_url }}"></a>
+    <button class="nav-toggle" aria-controls="navigation" aria-expanded="false">
+      {% include icon.html name="menu" %}{% include icon.html name="x" %}
+      <span class="sr-only">{% include label.html en="Menu" zh="菜单" %}</span>
+    </button>
+    <nav id="navigation">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>{% include label.html en="Home" zh="首页" %}</a>
+      <div class="dropdown">
+        <button aria-expanded="false" aria-controls="projects">
+          {% include label.html en="Projects" zh="项目" %}{% include icon.html name="chevron-down" %}
+        </button>
+        <div class="flyout" id="projects" hidden>
+          {% for component in site.data.components %}
+            <a href="{{ component.url | relative_url }}">{{ component.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{{ '/Pages/Documentation.html' | relative_url }}" {% unless page.url == '/' or page.url contains '/benchmarks/' %}aria-current="page"{% endunless %}>{% include label.html en="Docs" zh="文档" %}</a>
+      <a href="{{ '/benchmarks/' | relative_url }}" {% if page.url contains '/benchmarks/' %}aria-current="page"{% endif %}>{% include label.html en="Benchmarks" zh="性能测试" %}</a>
+      <a href="{{ '/#publications-and-presentations' | relative_url }}">{% include label.html en="Publications" zh="论文" %}</a>
+      <div class="dropdown">
+        <button aria-expanded="false" aria-controls="community">
+          {% include label.html en="Community" zh="社区" %}{% include icon.html name="chevron-down" %}
+        </button>
+        <div class="flyout" id="community" hidden>
+          <a href="{{ '/Pages/ContributorGuide.html' | relative_url }}">{% include label.html en="Contributor Guide" zh="贡献指南" %}</a>
+          <a href="{{ '/Pages/OpenProjects.html' | relative_url }}">{% include label.html en="Open Projects" zh="开放项目" %}</a>
+          <a href="{{ '/Pages/Insights.html' | relative_url }}">{% include label.html en="Insights" zh="洞察" %}</a>
+          <a href="{{ site.chat_url }}">Slack {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button data-search aria-haspopup="dialog" aria-labelledby="search-label">
+        {% include icon.html name="search" %}<span>{% include label.html en="Search docs" zh="搜索文档" %}</span><kbd>Ctrl K</kbd>
+      </button>
+      <button data-language>{% include icon.html name="languages" %}{% include label.html en="中文" zh="English" %}</button>
+      <a class="repo-link" href="{{ site.repository_url }}" aria-label="GitHub">
+        {% include icon.html name="github" %}<span>GitHub {% include icon.html name="arrow-up-right" %}</span>
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,28 @@
+---
+layout: null
+---
+[
+  {% assign documents = site.pages | where: 'layout', 'default' %}
+  {% assign home = documents | where: 'url', '/' | first %}
+  {% assign guide = home.content | markdownify %}
+  {% for section in site.data.sections %}
+    {% capture marker %}id="{{ section.id }}">{% endcapture %}
+    {% assign body = guide | split: marker | last | split: '<h2' | first %}
+    {
+      "title": {{ section.title | jsonify }},
+      "url": {{ '/' | relative_url | append: '#' | append: section.id | jsonify }},
+      "text": {{ body | strip_html | normalize_whitespace | append: ' ' | append: section.zh | jsonify }}
+    },
+  {% endfor %}
+  {% for doc in documents %}
+    {% unless doc.nav_exclude or doc.url == '/' %}
+      {
+        "title": {{ doc.title | jsonify }},
+        "url": "{{ doc.url | relative_url }}{% if doc.has_children %}.html{% endif %}",
+        "text": {{ doc.content | strip_html | normalize_whitespace | append: ' ' | append: site.data.labels[doc.title] | jsonify }}
+      },
+    {% endunless %}
+  {% endfor %}
+  {"title": "MLIR matrix multiplication", "url": {{ '/getting-started.html#matmul' | relative_url | jsonify }}, "text": "矩阵乘法 linalg.matmul"},
+  {"title": "Benchmark runs", "url": {{ '/benchmarks/' | relative_url | jsonify }}, "text": "buddy-benchmark 性能测试"}
+]
