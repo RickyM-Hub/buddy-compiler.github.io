@@ -182,7 +182,7 @@
   const query = $('#query');
   const results = $('#results');
   let local = [];
-  let remote = [];
+  const remote = [];
   let loading = false;
   let requestedRuyi = false;
 
@@ -191,16 +191,18 @@
     if (requestedRuyi || !query.value.trim()) return;
     requestedRuyi = true;
     try {
-      const response = await fetch(`${ruyi}/docs.html`, { credentials: 'omit' });
+      const response = await fetch(`${ruyi}/search.json`, { credentials: 'omit', redirect: 'error' });
       if (!response.ok) return;
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      for (const link of all('a[data-doc]', doc)) {
-        const key = link.dataset.doc;
-        if (!/^[\w-]+$/.test(key)) continue;
+      const catalog = await response.json();
+      if (!Array.isArray(catalog)) return;
+      for (const item of catalog) {
+        if (typeof item?.title !== 'string' || typeof item.url !== 'string') continue;
+        if (!/^\/(docs|blog)\.html#[\w-]+$/.test(item.url)) continue;
         remote.push({
-          title: link.textContent.trim(),
-          text: key,
-          url: `${ruyi}/docs.html#${key}`,
+          title: item.title,
+          titleEn: item.titleEn,
+          text: [item.titleEn, item.desc, item.descEn].join(' '),
+          url: ruyi + item.url,
           external: true,
         });
       }
@@ -218,12 +220,13 @@
   }
   function renderResults() {
     const term = query.value.trim().toLowerCase();
+    const focused = document.activeElement.href;
     results.replaceChildren();
     const found = term ? [...matches(local, term), ...matches(remote, term)] : local.slice(0, 6);
     for (const item of found) {
       const link = document.createElement('a');
       const badge = document.createElement('small');
-      link.textContent = item.title;
+      link.textContent = label(item.titleEn || item.title, item.title);
       link.href = item.url;
       if (item.external) {
         const url = new URL(item.url);
@@ -233,6 +236,7 @@
       badge.textContent = item.external ? 'RuyiAI ↗' : 'Buddy Compiler';
       link.append(badge);
       results.append(link);
+      if (link.href === focused) link.focus();
     }
     if (!found.length)
       results.textContent = loading ? label('Loading…', '加载中…') : label('No results', '未找到结果');
@@ -259,9 +263,14 @@
     renderResults();
     loadRuyi();
   });
-  query.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') $('a', results)?.click();
-    if (event.key === 'ArrowDown') $('a', results)?.focus();
+  lookup.addEventListener('keydown', (event) => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && event.target === query) $('a', results)?.click();
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const links = all('a', results);
+    const next = links.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
+    (links[next] || query).focus();
   });
   results.addEventListener('click', (event) => {
     if (event.target.closest('a')) lookup.close();
